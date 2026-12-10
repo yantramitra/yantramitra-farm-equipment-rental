@@ -4,6 +4,20 @@ PromptWars x 7Blocks hackathon entry (10 December 2026), solo, challenge 2: **ma
 
 YantraMitra ("machine friend") is a single-page web app where a farmer can find a tractor, harvester, seed drill or pump a few kilometres away, see when it is free, and send a rental request to the owner. Owners list their machine once and accept or decline requests; accepted bookings block those dates so nobody double-books.
 
+## Live demo
+
+https://yantramitra.github.io/yantramitra-farm-equipment-rental/ (GitHub Pages, no build step)
+
+| Farmer view | Booking conflict refused |
+| --- | --- |
+| ![Farmer view](docs/farmer-view.png) | ![Conflict](docs/booking-conflict.png) |
+
+| Telugu interface | Mobile layout |
+| --- | --- |
+| ![Telugu](docs/telugu-view.png) | ![Mobile](docs/mobile-view.png) |
+
+Screenshots are of the live demo, captured 10 December 2026.
+
 ## Why this problem
 
 Small and medium farmers need machinery for a few days a season. Buying is out of reach, and the nearest rental shop may be a district away. At the same time, machines sit idle in the same villages for most of the year. In Guntur district, where this was built, a tractor standing idle in one village is often needed two kilometres away.
