@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="YantraMitra - rent farm equipment from farmers near your village.">
+<title>YantraMitra - Farm Equipment Rental</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="app">
+  <div class="wrap hrow">
+    <div class="brand">
+      <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 17h2m14 0h2M5 17a2 2 0 1 0 4 0 2 2 0 0 0-4 0Zm10 0a2 2 0 1 0 4 0 2 2 0 0 0-4 0Z"/>
+        <path d="M9 17h6M4 13V9h5l2 4m0 0h6l-1-4h3v4"/>
+      </svg>
+      <div>
+        <h1>YantraMitra</h1>
+        <p data-i18n="tagline">Farm equipment, shared across your village</p>
+      </div>
+    </div>
+    <div class="controls">
+      <div class="seg" role="tablist" aria-label="Role">
+        <button class="seg-btn" id="tabFarmer" role="tab" aria-selected="true" data-i18n="farmer">Farmer</button>
+        <button class="seg-btn" id="tabOwner" role="tab" aria-selected="false" data-i18n="owner">Owner</button>
+      </div>
+      <button class="lang-btn" id="langBtn" aria-label="Switch language">తెలుగు</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+
+    <!-- FARMER VIEW -->
+    <section id="viewFarmer">
+      <div class="panel filters">
+        <div>
+          <label class="f" for="q" data-i18n="searchLabel">Search</label>
+          <input type="text" id="q" data-i18n-ph="searchPh" placeholder="Equipment, village or owner">
+        </div>
+        <div>
+          <label class="f" for="maxDist" data-i18n="distance">Within</label>
+          <select id="maxDist">
+            <option value="999" data-i18n="anyDistance">Any distance</option>
+            <option value="5">≤ 5 km</option>
+            <option value="10">≤ 10 km</option>
+            <option value="20">≤ 20 km</option>
+            <option value="40">≤ 40 km</option>
+          </select>
+        </div>
+        <div>
+          <label class="f" for="needDate" data-i18n="needOn">I need it on</label>
+          <input type="date" id="needDate">
+        </div>
+      </div>
+
+      <div class="chips" id="typeChips" role="group" aria-label="Equipment type"></div>
+
+      <div class="meta-line">
+        <span id="resultCount">0</span>
+        <span class="stat" id="stats"></span>
+      </div>
+
+      <div class="grid" id="listings"></div>
+    </section>
+
+    <!-- OWNER VIEW -->
+    <section id="viewOwner" hidden>
+      <div class="two">
+        <div class="panel">
+          <div class="section-title">
+            <h2 data-i18n="myListings">My equipment</h2>
+            <button class="btn small" id="addBtn" data-i18n="addListing">Add equipment</button>
+          </div>
+          <div class="list" id="myListings"></div>
+        </div>
+        <div class="panel">
+          <div class="section-title">
+            <h2 data-i18n="requests">Rental requests</h2>
+            <span class="pill" id="pendingCount">0</span>
+          </div>
+          <div class="list" id="requestList"></div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer class="app">
+  <div class="wrap frow">
+    <span data-i18n="footNote">Demo data only. Listings, owners and bookings are samples for this hackathon prototype; nothing is sent to anyone.</span>
+    <button class="linkbtn" id="resetBtn" data-i18n="reset">Reset demo data</button>
+  </div>
+</footer>
+
+<!-- DETAIL / REQUEST MODAL -->
+<div class="modal" id="modal" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <div class="sheet-head">
+      <div>
+        <h2 id="mTitle" style="font-size:17px"></h2>
+        <div class="sub" id="mSub"></div>
+      </div>
+      <button class="x" id="mClose" aria-label="Close">×</button>
+    </div>
+    <div class="sheet-body" id="mBody"></div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
